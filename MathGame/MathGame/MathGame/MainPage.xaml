@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Label Text="Desafio Matemático"
+                   FontSize="32" HorizontalOptions="Center" VerticalOptions="Start"/>
+            
+            <Image Source="mathlogo.png" Aspect="Center" 
+                   HorizontalOptions="Center" VerticalOptions="Center"/>
+
+			<Label Text="Configurações da partida:" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+			<Picker x:Name="pkDificuldade" Title="Escolha a dificuldade" HorizontalOptions="Center"
+					SelectedIndexChanged="pkDificuldade_SelectedIndexChanged"/>
+
+			<HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+				<HorizontalStackLayout Spacing="5">
+					<CheckBox x:Name="cbSoma" IsChecked="True" CheckedChanged="cbOperacao_CheckedChanged"/>
+					<Label Text="+" VerticalOptions="Center" FontSize="20"/>
+				</HorizontalStackLayout>
+				<HorizontalStackLayout Spacing="5">
+					<CheckBox x:Name="cbSubtracao" IsChecked="True" CheckedChanged="cbOperacao_CheckedChanged"/>
+					<Label Text="-" VerticalOptions="Center" FontSize="20"/>
+				</HorizontalStackLayout>
+				<HorizontalStackLayout Spacing="5">
+					<CheckBox x:Name="cbMultiplicacao" IsChecked="True" CheckedChanged="cbOperacao_CheckedChanged"/>
+					<Label Text="×" VerticalOptions="Center" FontSize="20"/>
+				</HorizontalStackLayout>
+				<HorizontalStackLayout Spacing="5">
+					<CheckBox x:Name="cbDivisao" IsChecked="True" CheckedChanged="cbOperacao_CheckedChanged"/>
+					<Label Text="÷" VerticalOptions="Center" FontSize="20"/>
+				</HorizontalStackLayout>
+			</HorizontalStackLayout>
+
+            <Label Text="Resolva o desafio matemático abaixo:" FontSize="18"
+                   HorizontalOptions="Center" VerticalOptions="Start"/>
+
+			<Label x:Name="lbProgresso" FontSize="16" HorizontalOptions="Center" Text="Questão 1 de 10"/>
+			<ProgressBar x:Name="pbProgresso" Progress="0.1" ProgressColor="Blue" HorizontalOptions="Fill"/>
+
+			<Label x:Name="lbTimer" Text="30s" FontSize="22" FontAttributes="Bold"
+                         TextColor="Green" HorizontalOptions="Center"/>
+
+			<ProgressBar x:Name="pbTimer" Progress="1" ProgressColor="Green"
+						 HorizontalOptions="Fill"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label x:Name="lb1" FontSize="30" Text="5"/>
+                <Label x:Name="lb2" FontSize="30" Text="*"/>
+                <Label x:Name="lb3" FontSize="30" Text="5"/>
+            </HorizontalStackLayout>
+
+            <Entry x:Name="txR" Placeholder="Digite a resposta aqui..." Keyboard="Numeric" TextChanged="txR_TextChanged"/>
+
+            <Button x:Name="btOK" Text="Conferir Resultado" Clicked="btOK_Clicked"/>
+
+            <Image x:Name="imR"
+                   Source="question.png"
+                   Aspect="Center"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+			<HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+				<Label x:Name="lbAcertou" FontSize="30" Text="Acertos: 0"/>
+				<Label x:Name="lbErrou" FontSize="30" Text="Erros: 0"/>
+			</HorizontalStackLayout>
+
+			<Label x:Name="lbPontuacao" FontSize="24" HorizontalOptions="Center" Text="Pontos: 0"/>
+        </VerticalStackLayout>      
+    </ScrollView>
+</ContentPage>
